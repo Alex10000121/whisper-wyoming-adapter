@@ -1,0 +1,20 @@
+services:
+  whisper-wyoming-adapter:
+    build:
+      context: .
+      platforms:
+        - linux/arm64
+    image: whisper-wyoming-adapter:arm64
+    container_name: whisper-wyoming-adapter
+    restart: unless-stopped
+    ports:
+      - "10300:10300"
+    environment:
+      API_BASE_URL: ${API_BASE_URL:-http://192.168.4.111:8002/v1}
+      API_KEY: ${API_KEY:-}
+      MODEL: ${MODEL:-whisper-1}
+      TIMEOUT: ${TIMEOUT:-300}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      HOST: 0.0.0.0
+      PORT: 10300
+      LANGUAGE: ${LANGUAGE:-en}
