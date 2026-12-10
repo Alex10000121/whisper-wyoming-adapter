@@ -50,7 +50,7 @@ class Handler(AsyncEventHandler):
                         attribution=Attribution(name="OpenAI-compatible Whisper API", url="https://platform.openai.com/docs/api-reference/audio"),
                         installed=True,
                         version="1.0.0",
-                        models=[AsrModel(name=MODEL, description="Remote model", installed=True, languages=[LANGUAGE] if LANGUAGE else [])],
+                        models=[AsrModel(name=MODEL, description="Remote model", attribution=Attribution(name="OpenAI-compatible Whisper API", url="https://platform.openai.com/docs/api-reference/audio"), installed=True, version="1.0.0", languages=[LANGUAGE] if LANGUAGE else [])],
                     )
                 ]
             )
